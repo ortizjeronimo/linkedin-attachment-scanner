@@ -67,7 +67,7 @@ jobs:
             sbom.raw.json > dist/sbom.cdx.json
       - name: Checksums
         run: cd dist && sha256sum -- * > SHA256SUMS && cat SHA256SUMS
-      - uses: sigstore/cosign-installer@756fe2d284c7292c4e9b62c8a28f1e5629c59532 # v4.1.3
+      - uses: sigstore/cosign-installer@881c63bd87e38389154debd8331404ce7ca8a3ab # v4.1.4
       - name: Sign package with cosign (keyless)
         # Signed with this workflow's short-lived OIDC identity, so there is no key to store or leak.
         run: |
